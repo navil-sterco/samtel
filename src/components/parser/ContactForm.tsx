@@ -186,7 +186,7 @@ export default function ContactForm() {
         <div className="form-group">
           <select name="select_business" required defaultValue="">
             <option value="" disabled>
-              Select Business*
+              Select Category *
             </option>
 
             <option value="marketing@samtelgroup.com">
