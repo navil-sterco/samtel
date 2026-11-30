@@ -15,7 +15,7 @@
 .blockquote { font: var(--font-28); color: var(--color-23); font-weight: 300; margin-bottom: 4rem; }
 /* .inner-section { background-color: #d1d2d46b; padding-block: 4.6rem 6.4rem; }
 */
-.inner-section { background: transparent radial-gradient(closest-side at 49% -33%, #FFFFFF 0%, #d1d2d491 100%) 0% 0% no-repeat padding-box; padding-block: 5.3rem 5.5rem; margin-top: 20.8rem; }
+.inner-section { background: transparent radial-gradient(closest-side at 49% -33%, #FFFFFF 0%, #d1d2d491 100%) 0% 0% no-repeat padding-box; padding-block: 5.3rem 5.5rem; margin-top: 19.8rem; }
 .inner-text h1,
 .inner-text .main_heading { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
 @media(max-width:640px) {
@@ -103,9 +103,10 @@
 .left_grid2 figure img { height: 100%; object-fit: cover; }
 .milestone_txt h2{margin-bottom: 7rem;}
 
+
 @media(max-width:1920px) {
- .inner-section,
- .blogs .inner-section { margin-top: 18.8rem; }
+ /* .inner-section,
+ .blogs .inner-section { margin-top: 18.8rem; } */
 .optronics_grid { grid-template-columns: 97rem auto; }
  }
 @media(max-width:1699px) {
@@ -175,12 +176,14 @@
 .values { padding-block: 10.8rem 12rem; }
 .adf_grid { gap: 5rem; }
 .right_grid1 { width: 100%; }
-.inner-section { margin-top: 17.8rem; }
+.inner-section { margin-top: 13.8rem; }
 .right_grid2 { padding-top: 14rem; }
 .optronics_grid { grid-template-columns: 97rem auto; }
  }
 @media(max-width:1099px) {
  .optronics_grid { grid-template-columns: 84rem auto; }
+
+
  }
 @media(max-width:991px) {
  .inner-section { padding-block: 5.3rem 3.6rem; }
@@ -219,6 +222,14 @@
 .milestone_txt h2 {
     margin-bottom: 5rem;
 }
+.inner-text h1,
+.inner-text .main_heading { font: var(--font-46) !important; font-weight: 800 !important;}
+.products_systems_detail .back_btn {
+    text-align: right;
+    margin-bottom: 3rem;
+}
+
+
  }
 @media (max-width:768px) {
  .vaue_item h6 { margin-top: 0; }
