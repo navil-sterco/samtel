@@ -131,7 +131,7 @@ export default async function ProductDetailPage({
         apiFetch(`cms/product-solutions`)
     ]);
 
-    const topData = productCMSData?.data || {};
+    const topData = { ...(productCMSData?.data ?? {}), description: null };
 
     const nonce = requestHeaders.get("x-nonce") ?? undefined;
     const productSchema = {

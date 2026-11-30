@@ -8,26 +8,31 @@
 /* =====START RESPONSIVE=== */
 
 @media(max-width:1199px){
-    .inner-section { margin-top: 17.8rem; }
+    .inner-section,
+    .blogs .inner-section { margin-top: 17.8rem; }
 }
 
 @media(max-width:991px){
-    .inner-section {margin-top: 15.1rem; padding-block: 5.3rem 3.6rem; }
+    .inner-section,
+    .blogs .inner-section {margin-top: 15.1rem; padding-block: 5.3rem 3.6rem; }
     .inner-text blockquote br { display: none; }
 }
 
 @media (max-width:768px) {
     .inner-section,
+    .blogs .inner-section,
     .product_detail_page_main .inner-section { margin-top: 9.1rem; }
     
 }
 
 @media(max-width:640px){
-    .inner-section { padding-block: 5.3rem 4.4rem; }
+    .inner-section,
+    .blogs .inner-section { padding-block: 5.3rem 4.4rem; }
 }
 
 @media (max-width:480px) {
-    .inner-section { padding-block: 4.2rem 3rem; }
+    .inner-section,
+    .blogs .inner-section { padding-block: 4.2rem 3rem; }
     .inner-text h1,
     .inner-text .main_heading { margin-bottom: 2rem; }
 }

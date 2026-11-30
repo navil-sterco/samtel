@@ -1,8 +1,11 @@
+import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
+import InnerSection from "@/components/common/innerSection/InnerSection";
 import ProductSolutionsClient from "@/components/product-solutions/ProductSolutionsClient";
 import { apiFetch } from "@/lib/api";
 import { getFirstImageFromSections } from "@/lib/extractFirstImage";
 import { getPageSEO } from "@/lib/seo";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSEO("product-solutions");
@@ -115,15 +118,28 @@ export default async function ProductListingPage({
   const apiData = (data as ProductsDataInterface)?.products;
   const productsData = apiData?.data ?? [];
 
+  const {data:cmsData, error:cmsError} = await apiFetch(`cms/product-solutions`);
+
+    if(cmsError || !cmsData.status){
+        return notFound()
+    }
+
+    const topData = cmsData?.data || {};
+
   return (
-    <ProductSolutionsClient
-      categories={productCategories}
-      activeCategory={productCategories.find(
-        (category) => category.slug === activeType,
-      )}
-      products={productsData}
-      currentPage={apiData?.current_page || 1}
-      totalPages={apiData?.last_page || 1}
-    />
+    <>
+      <InnerSection data={topData} />
+      <Breadcrumbs data={topData} />
+      <ProductSolutionsClient
+        categories={productCategories}
+        activeCategory={productCategories.find(
+          (category) => category.slug === activeType,
+        )}
+        products={productsData}
+        currentPage={apiData?.current_page || 1}
+        totalPages={apiData?.last_page || 1}
+      />
+    </>
+    
   );
 }
