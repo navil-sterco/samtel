@@ -984,6 +984,26 @@
 iframe {
     height: 50rem;
 }
+.news_panel_text h2{
+    font: var(--font-28);
+    color: var(--color-23);
+        padding-block: 1rem 0;
+}
+.news_panel_text h3{
+      padding-block: 1rem 0;  
+}
+
+.news_panel_text p a{
+    color: var(--color-23);
+    font: var(--font-18);
+    text-decoration: none;
+}
+.news_panel_text .table-responsive {
+    background: var(--color-white);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
 @media (max-width:1399px) {
  .contact-txt { padding-inline: 4rem 8rem; }
  }

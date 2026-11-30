@@ -333,7 +333,7 @@ export default function FooterMobileMenu({
               <span>CONTACT</span>
             </div>
             <div className="contact-block">
-              <h2>Design &amp; Production Facilities</h2>
+              <span>Design &amp; Production Facilities</span>
               <p>
                 2nd Floor, Plot No. 288-A, Udyog Vihar Phase-IV,
                 <br />
