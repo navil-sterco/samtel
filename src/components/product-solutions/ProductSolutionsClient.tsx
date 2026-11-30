@@ -201,7 +201,7 @@ export default function ProductSolutionsClient({
 
                                         {isActive && (
                                             <div className={`tab_content_wrapper${accordionExpanded ? " active" : ""}`}>
-                                                <h2 className="fade-up" data-aos="fade-up" data-aos-delay="300">{category.name}</h2>
+                                                <h1 className="fade-up page_title" data-aos="fade-up" data-aos-delay="300">{category.name}</h1>
                                                 
                                                 <div className="prodcut_text">
                                                     {category.subtitle && (

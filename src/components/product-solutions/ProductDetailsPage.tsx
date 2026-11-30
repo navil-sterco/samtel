@@ -215,9 +215,9 @@ export default function ProductDetailsPage({
                   <div>
                     {/* <Breadcrumbs data={breadcrumbData} /> */}
                     <div className="product_content">
-                      <h2 className="font45" id="product-detail-title">
+                      <h1 className="font45" id="product-detail-title">
                         {product.name}
-                      </h2>
+                      </h1>
                       <div id="modalDynamicBody">
                         {product.description && (
                           <div className="sort_desc_bx">

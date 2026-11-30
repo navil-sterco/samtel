@@ -16,7 +16,8 @@
 /* .inner-section { background-color: #d1d2d46b; padding-block: 4.6rem 6.4rem; }
 */
 .inner-section { background: transparent radial-gradient(closest-side at 49% -33%, #FFFFFF 0%, #d1d2d491 100%) 0% 0% no-repeat padding-box; padding-block: 5.3rem 5.5rem; margin-top: 20.8rem; }
-.inner-text h1 { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
+.inner-text h1,
+.inner-text .main_heading { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
 @media(max-width:640px) {
  .inner-section { padding-block: 5.3rem 4.4rem; }
  }
@@ -237,7 +238,8 @@
  }
 @media (max-width:480px) {
  .inner-section { padding-block: 4.2rem 3rem; }
-.inner-text h1 { margin-bottom: 2rem; }
+.inner-text h1,
+.inner-text .main_heading { margin-bottom: 2rem; }
 .company-sec1 { padding-block: 4rem; }
 .vision_box, .mision_box { padding-inline: 2.5rem; padding-block: 3rem; }
 .vision_img { padding-block: 2.5rem; }
@@ -2459,7 +2461,8 @@ br.desktop-break { display: none; }
 /* space-and-satellite-end */
 /*product_list css satrt here*/
 .products_systems_detail { padding-block:5rem 8rem; }
-.products_systems_detail h2 { font:var(--font-45); margin-bottom: 4rem; letter-spacing: -0.9px; font-weight:300; }
+.products_systems_detail h2,
+.products_systems_detail .page_title { font:var(--font-45); margin-bottom: 4rem; letter-spacing: -0.9px; font-weight:300; }
 .products_systems_detail .back_btn{text-align: right;}
 /* .products_systems_detail  .product_item p { text-align: center; }
 */
@@ -2686,7 +2689,8 @@ br.desktop-break { display: none; }
 .accordion-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #f8f9fa; margin-top: 8px; cursor: pointer; border: 1px solid #e2e8f0; border-radius: 4px; transition: all 0.3s ease; width: 100%; }
 .acc-title { font: var(--font-21); }
 .accordion-header.active { background: var(--color-c8); color: #ffffff; }
-.products_systems_detail h2 { margin-top: 2.3rem; }
+.products_systems_detail h2,
+.products_systems_detail .page_title { margin-top: 2.3rem; }
 .acc-icon::after { content: '+'; font-size: 2.6rem; font-weight: 500; }
 .accordion-header.active .acc-icon::after { content: '−';  }
 .boder_line .explore_btn { margin-top: 1rem; }
@@ -2703,7 +2707,8 @@ br.desktop-break { display: none; }
 .airborne_systems_grid.naval_systems .left_airborne_sys { order: 2; }
 .product_grid { grid-template-columns: repeat(2,1fr); }
 .products_systems_detail_grd { margin-inline:0; width: 100%; }
-.products_systems_detail h2 { margin-bottom: 2rem; }
+.products_systems_detail h2,
+.products_systems_detail .page_title { margin-bottom: 2rem; }
 .prodcut_text { margin-bottom: 5rem; }
 .prodcut_text blockquote { padding-inline: 0; margin-bottom: 3rem; }
 .right_airborne_sys h2 { margin-bottom: 2rem; }
