@@ -988,7 +988,7 @@
 iframe {
     height: 50rem;
 }
-.news_panel_text h2{
+.company-sec1.newsroom-detail-panel h2{
     font: var(--font-28);
     color: var(--color-23);
         padding-block: 1rem 0;
