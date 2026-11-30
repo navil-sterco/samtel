@@ -16,7 +16,9 @@
 }
 
 @media (max-width:768px) {
-    .inner-section { margin-top: 9.1rem; }
+    .inner-section,
+    .product_detail_page_main .inner-section { margin-top: 9.1rem; }
+    
 }
 
 @media(max-width:640px){
