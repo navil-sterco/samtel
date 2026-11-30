@@ -2460,6 +2460,7 @@ br.desktop-break { display: none; }
 /*product_list css satrt here*/
 .products_systems_detail { padding-block:5rem 8rem; }
 .products_systems_detail h2 { font:var(--font-45); margin-bottom: 4rem; letter-spacing: -0.9px; font-weight:300; }
+.products_systems_detail .back_btn{text-align: right;}
 /* .products_systems_detail  .product_item p { text-align: center; }
 */
 .products_systems_detail_grd { position: relative; width: 83.3333333333%; margin-inline: auto; display: grid; grid-template-columns: 0% 100%; align-items: start; }
@@ -2594,6 +2595,7 @@ br.desktop-break { display: none; }
 .unname_rgt .rail_countbx { margin-top: 3rem; }
 .uuname_sys1.unam_grid { gap: 4.5rem; }
 .space_satellite .airborne_systems_grid { gap: 4.5rem; }
+.products_systems_detail .back_btn{margin-bottom: 2rem;}
  }
 /* Desktop: Default Tabs view */
 @media (min-width: 769px) {
