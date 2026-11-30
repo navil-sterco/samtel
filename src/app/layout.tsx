@@ -154,9 +154,23 @@ export default async function RootLayout({
           content="5F1J4u7wctCD5Kzl3AJ0dOVJ12mfZUPxZL7EBvdfz3c"
         />
 
-        <Script
-          src="/js/google-tags.js"
-          strategy="afterInteractive"
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-RSVP17KFKM'); window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});",
+          }}
+        />
+
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-RSVP17KFKM"
+          nonce={nonce}
+        />
+        
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P5DJ66QV"
           nonce={nonce}
         />
 
