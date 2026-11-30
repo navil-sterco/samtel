@@ -4,6 +4,8 @@ import { getPageSEO } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
+import InnerSection from "@/components/common/innerSection/InnerSection";
+import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
 
 export async function generateMetadata({params}: { params: Promise<{ type?: string }> }) {
     const { type } = await params;
@@ -134,6 +136,14 @@ export default async function ProductTypePage({params, searchParams }: { params:
         }
         : null;
 
+    const {data:cmsData, error:cmsError} = await apiFetch(`cms/product-solutions`);
+
+    if(cmsError || !cmsData.status){
+        return notFound()
+    }
+
+    const topData = cmsData?.data || {};
+
     return (
         <>
             {productSchema && (
@@ -145,6 +155,8 @@ export default async function ProductTypePage({params, searchParams }: { params:
                     }}
                 />
             )}
+            <InnerSection data={topData} isDescVisible={type=='airborne-solutions'} />
+            <Breadcrumbs data={topData} />
             <ProductSolutionsClient
                 categories={productCategories}
                 activeCategory={activeCategory}

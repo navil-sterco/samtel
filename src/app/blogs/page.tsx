@@ -1,8 +1,11 @@
 import BlogsListing from "@/components/blogs/BlogsListing";
+import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
+import InnerSection from "@/components/common/innerSection/InnerSection";
 import { apiFetch } from "@/lib/api";
 import { getFirstImageFromSections } from "@/lib/extractFirstImage";
 import { getPageSEO } from "@/lib/seo";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await getPageSEO("blogs");
@@ -43,6 +46,20 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export default function BlogsPage() {
-    return <BlogsListing page={1} />;
+export default async function BlogsPage() {
+    const { data, error } = await apiFetch(`cms/blogs`);
+    
+        if (error || !data?.status) {
+            return notFound();
+        }
+    
+        const topData = data?.data || {};
+
+    return (
+        <>
+            <InnerSection data={topData} />
+            <Breadcrumbs data={topData} />
+            <BlogsListing page={1} />
+        </>
+    );
 }

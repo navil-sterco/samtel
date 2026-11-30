@@ -6,18 +6,11 @@ import '@/styles/inner.css'
 import { notFound } from "next/navigation";
 
 export default async function ProductLayoutPage({ children }: { children: React.ReactNode }) {
-    const {data, error} = await apiFetch(`cms/product-solutions`);
-
-    if(error || !data.status){
-        return notFound()
-    }
-
-    const topData = data?.data || {};
+    
 
     return (
         <>
-            <InnerSection data={topData} />
-            <Breadcrumbs data={topData} />
+            
             {children}
         </>
     )
