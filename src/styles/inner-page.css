@@ -2,7 +2,7 @@
 
 .career_sec{padding:5rem 0 10rem;}
 .career_ttl{padding:0 0 7rem 0;}
-.career_ttl h2{margin:0 0 5rem 0;font:var(--font-45);font-weight:300;color:var(--color-23);letter-spacing:-0.9px;}
+.career_ttl h2{margin:0 0 5rem 0;font-weight:300;color:var(--color-23);letter-spacing:-0.9px;}
 .career_ttl h2 b{font-weight:300;color:var(--color-c8);}
 .font_links{margin:4rem 0 0 0;}
 .font_links .more_btn{width:auto;height:auto;padding:1.2rem 2rem 1.2rem 2rem;border-radius:8px;font:var(--font-16);text-decoration:none;color:var(--color-white);line-height:1.4;}
