@@ -312,6 +312,7 @@ ul.list li::marker{color: var(--color-f8); }
 
 .explore_btn:hover { color: var(--color-white); }
 .explore_btn:hover img { filter: invert(0); }
+.custom_btn{background-color: var(--color-c8); color:var(--color-white); padding:0.7rem 2rem; text-decoration: none;}
 /* ---------button---------- */
 
 @media (max-width:992px) {

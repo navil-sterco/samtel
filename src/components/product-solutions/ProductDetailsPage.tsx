@@ -33,6 +33,7 @@ interface Product {
 
 interface ProductDetailsPageProps {
   product: Product;
+  slug:string;
   category: {
     name: string;
     slug: string;
@@ -52,6 +53,7 @@ export default function ProductDetailsPage({
   category,
   categories,
   relatedProducts,
+  slug
 }: ProductDetailsPageProps) {
   const relatedProductsPointer = useRef<{
     startX: number;
@@ -99,6 +101,9 @@ export default function ProductDetailsPage({
                 </div> */}
         <div className="products_systems_detail">
           <div className="container">
+            <div className="back_btn">
+              <Link href={`${BASE_URL}product-solutions/${slug}`} className="custom_btn" role="button">Back</Link>
+            </div>
             <div className="products_systems_detail_grd nav_active">
               <nav
                 className="prodcut-nav nav-open"

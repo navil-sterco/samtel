@@ -124,7 +124,7 @@ export default async function ProductDetailPage({
 }: {
     params: Promise<RouteParams>;
 }) {
-    const { productSlug } = await params;
+    const { productSlug, slug } = await params;
     const [{ categories, category, product, relatedProducts }, requestHeaders, {data:productCMSData}] = await Promise.all([
         getProductDetails(productSlug),
         headers(),
@@ -159,6 +159,7 @@ export default async function ProductDetailPage({
                 <InnerSection data={topData} />
                 <Breadcrumbs data={topData} />
                 <ProductDetailsPage
+                    slug={slug}
                     product={product}
                     category={category}
                     categories={categories}
