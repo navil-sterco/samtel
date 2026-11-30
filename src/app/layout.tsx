@@ -20,6 +20,7 @@ import { headers } from "next/headers";
 const funnelSans = Funnel_Sans({
   subsets: ["latin"],
   variable: "--font-funnel",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -129,21 +130,47 @@ export default async function RootLayout({
     >
       <head>
         <link rel="dns-prefetch" href="https://www.samtelavionics.com" />
+        <link rel="preload" as="video" href="https://backoffice.samtelavionics.com/assets/img/home-page/homepage_1793882162_6aec78326d2ff.mp4" type="video/mp4" />
         <link
-            rel="preload"
-            as="image"
-            href="/assets/videos/home-banner-poster.webp"
-            fetchPriority="high"
-            media="(max-width: 767px)"
+          rel="preconnect"
+          href="https://backoffice.samtelavionics.com"
+          crossOrigin="anonymous"
         />
+
+        {/* DNS lookup */}
+        <link
+          rel="dns-prefetch"
+          href="//backoffice.samtelavionics.com"
+        />
+        
+         <link
+            rel="dns-prefetch"
+            href="//static.cloudflareinsights.com"
+        />
+        <link rel="dns-prefetch" href="//scripts.clarity.ms" />
+
         <meta
           name="google-site-verification"
           content="5F1J4u7wctCD5Kzl3AJ0dOVJ12mfZUPxZL7EBvdfz3c"
         />
 
-        <Script
-          src="/js/google-tags.js"
-          strategy="beforeInteractive"
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-RSVP17KFKM'); window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});",
+          }}
+        />
+
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-RSVP17KFKM"
+          nonce={nonce}
+        />
+        
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P5DJ66QV"
           nonce={nonce}
         />
 

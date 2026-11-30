@@ -48,6 +48,12 @@ export default function PageTransitionLoader() {
             const target = event.target;
             if (!(target instanceof Element)) return;
 
+            const relatedProductsSlider = target.closest(".related-products-swiper-gesture");
+            if (relatedProductsSlider?.getAttribute("data-dragged") === "true") {
+                relatedProductsSlider.setAttribute("data-dragged", "false");
+                return;
+            }
+
             const link = target.closest("a");
             if (
                 !link ||
