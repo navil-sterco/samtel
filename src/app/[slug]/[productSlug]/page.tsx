@@ -5,10 +5,10 @@ import { notFound } from "next/navigation";
 import ProductDetailsPage from "@/components/product-solutions/ProductDetailsPage";
 import { apiFetch } from "@/lib/api";
 import { getPageSEO } from "@/lib/seo";
-import "@/styles/inner.css";
-import "./product-detail-page.css";
 import InnerSection from "@/components/common/innerSection/InnerSection";
 import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
+import "@/styles/inner.css";
+import "./product-detail-page.css";
 
 interface Product {
     id: string | number;
@@ -31,22 +31,19 @@ interface Product {
 }
 
 interface Category {
+    id?: string | number;
     name: string;
     slug: string;
 }
 
-interface CategoriesResponse {
+interface ProductDetailResponse {
     status?: boolean;
-    data?: Category[];
-}
-
-interface ProductsResponse {
-    status?: boolean;
-    category?: Category;
-    products?: {
-        data?: Product[];
-        last_page?: number;
+    product?: Product;
+    category?: {
+        data?: Category;
     };
+    categories?: Category[];
+    related_products?: Product[];
 }
 
 type RouteParams = {
@@ -54,40 +51,33 @@ type RouteParams = {
     productSlug: string;
 };
 
-const getProductDetails = cache(async (categorySlug: string, productSlug: string) => {
-    const [{ data: categoriesData, error: categoriesError }, firstProductsResponse] =
-        await Promise.all([
-            apiFetch("product-categories", { revalidate: 60 }),
-            apiFetch(`product/${encodeURIComponent(categorySlug)}?page=1`, { revalidate: 60 }),
-        ]);
+const getProductDetails = cache(async (productSlug: string) => {
+    const { data, error } = await apiFetch(
+        `product-detail/${encodeURIComponent(productSlug)}`,
+        { revalidate: 60 },
+    );
+    const response = data as ProductDetailResponse | null;
+    const product = response?.product;
+    const category = response?.category?.data;
+    const categories = response?.categories;
 
-    const categories = (categoriesData as CategoriesResponse | null)?.data ?? [];
-    const category = categories.find((item) => item.slug === categorySlug);
-    const productsData = firstProductsResponse.data as ProductsResponse | null;
-
-    if (categoriesError || !category || firstProductsResponse.error || !productsData?.status) {
+    if (
+        error ||
+        !response?.status ||
+        !product ||
+        !category ||
+        !Array.isArray(categories) ||
+        categories.length === 0
+    ) {
         notFound();
     }
 
-    const findProduct = (products: Product[] = []) =>
-        products.find((item) => item.slug === productSlug);
-
-    const firstPageProduct = findProduct(productsData.products?.data);
-    if (firstPageProduct) return { category, product: firstPageProduct };
-
-    const lastPage = productsData.products?.last_page ?? 1;
-    for (let page = 2; page <= lastPage; page += 1) {
-        const { data, error } = await apiFetch(
-            `product/${encodeURIComponent(categorySlug)}?page=${page}`,
-            { revalidate: 60 },
-        );
-        if (error) notFound();
-
-        const product = findProduct((data as ProductsResponse | null)?.products?.data);
-        if (product) return { category, product };
-    }
-
-    notFound();
+    return {
+        categories,
+        category,
+        product,
+        relatedProducts: response.related_products ?? [],
+    };
 });
 
 export async function generateMetadata({
@@ -97,7 +87,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { slug: categorySlug, productSlug } = await params;
     const [{ product }, seo] = await Promise.all([
-        getProductDetails(categorySlug, productSlug),
+        getProductDetails(productSlug),
         getPageSEO(`${categorySlug}/${productSlug}`),
     ]);
     const seoTitle = typeof seo.title === "string" ? seo.title : seo.title.absolute;
@@ -134,9 +124,9 @@ export default async function ProductDetailPage({
 }: {
     params: Promise<RouteParams>;
 }) {
-    const { slug: categorySlug, productSlug } = await params;
-    const [{ category, product }, requestHeaders, {data:productCMSData}] = await Promise.all([
-        getProductDetails(categorySlug, productSlug),
+    const { productSlug } = await params;
+    const [{ categories, category, product, relatedProducts }, requestHeaders, {data:productCMSData}] = await Promise.all([
+        getProductDetails(productSlug),
         headers(),
         apiFetch(`cms/product-solutions`)
     ]);
@@ -168,7 +158,12 @@ export default async function ProductDetailPage({
             <div className="product_detail_page_main">
                 <InnerSection data={topData} />
                 <Breadcrumbs data={topData} />
-                <ProductDetailsPage product={product} category={category} />
+                <ProductDetailsPage
+                    product={product}
+                    category={category}
+                    categories={categories}
+                    relatedProducts={relatedProducts}
+                />
             </div>
         </>
     );

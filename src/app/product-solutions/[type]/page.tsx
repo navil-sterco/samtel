@@ -1,6 +1,5 @@
 import ProductSolutionsClient from "@/components/product-solutions/ProductSolutionsClient";
 import { apiFetch } from "@/lib/api"
-import { getFirstImageFromSections } from "@/lib/extractFirstImage";
 import { getPageSEO } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -102,18 +101,16 @@ export default async function ProductTypePage({params, searchParams }: { params:
 
     const { data: ProductCategoriesData } = await apiFetch(`product-categories`, {revalidate:60});
     const productCategories = (ProductCategoriesData as CategoryInterface)?.data ?? [];
-
-    const activeType = productCategories.some((category) => category.slug === type)
-        && type;
+    const activeCategory = productCategories.find((category) => category.slug === type);
+    if (!activeCategory) notFound();
+    const activeType = activeCategory.slug;
 
     console.log('activeType',activeType);
 
-    const [{ data }, { data: categoryResponse }] = activeType
-        ? await Promise.all([
-            apiFetch(`product/${encodeURIComponent(activeType)}?page=${currentPage}`, {revalidate:60}),
-            apiFetch(`product-category/${encodeURIComponent(activeType)}`, {revalidate:60}),
-        ])
-        : [{ data: null }, { data: null }];
+    const [{ data }, { data: categoryResponse }] = await Promise.all([
+        apiFetch(`product/${encodeURIComponent(activeType)}?page=${currentPage}`, {revalidate:60}),
+        apiFetch(`product-category/${encodeURIComponent(activeType)}`, {revalidate:60}),
+    ]);
 
     console.log('product solutions data', data);
 
@@ -150,7 +147,7 @@ export default async function ProductTypePage({params, searchParams }: { params:
             )}
             <ProductSolutionsClient
                 categories={productCategories}
-                activeCategory={productCategories.find((category) => category.slug === activeType)}
+                activeCategory={activeCategory}
                 products={productsData}
                 currentPage={apiData?.current_page || 1}
                 totalPages={apiData?.last_page || 1}
