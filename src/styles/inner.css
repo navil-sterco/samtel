@@ -9,7 +9,7 @@
 .modal-media-holder { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: #000; }
 .modal-media-holder .gallery-swiper { position: absolute; inset: 0; width: 100%; height: 100%; }
 .modal-media-holder .swiper-slide { position: relative; height: 100%; }
-.product-image-zoom { position:fixed; right:2rem; top:2rem; z-index:5; width:5rem; height:5rem; padding:0; border:0; background:transparent; display:flex; align-items:center; justify-content:center; cursor:zoom-in; }
+.product-image-zoom { position:absolute; right:2rem; top:2rem; z-index:5; width:5rem; height:5rem; padding:0; border:0; background:transparent; display:flex; align-items:center; justify-content:center; cursor:zoom-in; }
 .product_modal_grid .product_image .product-image-zoom img { width:3.9rem; height:3.9rem; max-width:none; max-height:none; mix-blend-mode:normal; filter:none; }
 /* ============= DONT REMOVE THIS=============== */
 .blockquote { font: var(--font-28); color: var(--color-23); font-weight: 300; margin-bottom: 4rem; }
@@ -18,6 +18,15 @@
 .inner-section { background: transparent radial-gradient(closest-side at 49% -33%, #FFFFFF 0%, #d1d2d491 100%) 0% 0% no-repeat padding-box; padding-block: 5.3rem 5.5rem; margin-top: 19.8rem; }
 .inner-text h1,
 .inner-text .main_heading { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
+
+.blogs-page ul{
+    margin-top:1.5rem;
+    padding-left:1.5rem;
+    margin-bottom:2rem;
+}
+
+.blogs-page ul li{list-style-type: disc; margin-bottom:0.4rem;}
+
 @media(max-width:640px) {
  .inner-section { padding-block: 5.3rem 4.4rem; }
  }
