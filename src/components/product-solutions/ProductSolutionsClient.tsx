@@ -228,9 +228,9 @@ export default function ProductSolutionsClient({
                                                                         ? `/${activeCategory.slug}/${product.slug}`
                                                                         : pathname}
                                                                 >
-                                                                    <span className="plus_icon" aria-hidden="true">
+                                                                    {/* <span className="plus_icon" aria-hidden="true">
                                                                         <Image src="/assets/icons/plus-icon.svg" alt="zoom icon" width={24} height={24} />
-                                                                    </span>
+                                                                    </span> */}
                                                                     <figure>
                                                                         <Image
                                                                             src={product.image || placeholderImage}

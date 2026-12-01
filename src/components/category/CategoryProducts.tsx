@@ -46,7 +46,8 @@ interface CategoryPropsInterface{
         current_page:number;
         data:ProductInterface[];
         last_page:number;
-    }
+    };
+    productSlug?:string;
 }
 
 const placeholderImage = "/assets/images/placeholders/product.webp";
@@ -67,7 +68,8 @@ function getProductImages(product: ProductInterface): ProductImage[] {
     return images;
 }
 
-export default function CategoryProducts({title, data}:CategoryPropsInterface) {
+export default function CategoryProducts({title, data, productSlug}:CategoryPropsInterface) {
+    console.log('CategoryProducts data',data);
     const products = data?.data ?? [];
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [modalOpen, setModalOpen] = useState(false);
@@ -132,23 +134,24 @@ export default function CategoryProducts({title, data}:CategoryPropsInterface) {
 
                         <div className="product_grid">
                             {products.map((item, index) => (
-                                <div
+                                <Link
+                                    href={`${BASE_URL}${productSlug}/${item.slug}`}
                                     key={item.id}
                                     className="product_item"
-                                    role="button"
-                                    tabIndex={0}
+                                    // role="button"
+                                    // tabIndex={0}
                                     aria-label={`View ${item.name} details`}
-                                    onClick={() => openProduct(index)}
-                                    onKeyDown={(event) => handleCardKeyDown(event, index)}
+                                    // onClick={() => openProduct(index)}
+                                    // onKeyDown={(event) => handleCardKeyDown(event, index)}
                                 >
-                                    <span className="plus_icon" aria-hidden="true">
+                                    {/* <span className="plus_icon" aria-hidden="true">
                                         <Image src="/assets/icons/plus-icon.svg" alt="zoom icon" width={24} height={24} />
-                                    </span>
+                                    </span> */}
                                     <figure>
                                         <Image src={item.image || placeholderImage} alt={item.name} className="img-fluid" width={275} height={265} loading="lazy" />
                                     </figure>
                                     {item.name && <p>{item.name}</p>}
-                                </div>
+                                </Link>
                             ))}
                         </div>
 
