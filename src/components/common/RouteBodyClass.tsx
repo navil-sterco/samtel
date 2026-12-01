@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useParams } from "next/navigation";
 
 const slugify = (value: string) =>
   value
@@ -12,12 +12,13 @@ const slugify = (value: string) =>
 
 export default function RouteBodyClass() {
   const pathname = usePathname();
+  const params = useParams();
+  const isProductDetail = Boolean(params?.productSlug);
 
   useEffect(() => {
     const segments = pathname.split("/").filter(Boolean);
     const classes: string[] = [];
 
-    // Existing behaviour
     if (pathname === "/") {
       classes.push("homepage");
     } else if (pathname === "/leadership") {
@@ -27,17 +28,22 @@ export default function RouteBodyClass() {
       if (routeClass) classes.push(routeClass);
     }
 
-    // New: common class for every detail page (/<section>/<slug>)
     if (segments.length > 1) {
       const sectionClass = slugify(segments[0]);
       if (sectionClass) classes.push(`${sectionClass}-page`);
     }
 
-    if (!classes.length) return;
+    // app/[slug]/[productSlug]/page.tsx
+    if (isProductDetail) {
+      classes.push("product-solutions-page");
+    }
 
-    document.body.classList.add(...classes);
-    return () => document.body.classList.remove(...classes);
-  }, [pathname]);
+    const unique = Array.from(new Set(classes));
+    if (!unique.length) return;
+
+    document.body.classList.add(...unique);
+    return () => document.body.classList.remove(...unique);
+  }, [pathname, isProductDetail]);
 
   return null;
 }
