@@ -277,7 +277,7 @@ export default function ProductDetailsPage({
                           >
                             <Image
                               src="/assets/icons/right-arrow-white.svg"
-                              alt=""
+                              alt="right arrow"
                               width={16}
                               height={16}
                             />

@@ -101,7 +101,7 @@ export default function Leaderships({
                   />
                 )}
                
-                <h2 className="fade-up" data-delay="0.3" data-duration="2.3" dangerouslySetInnerHTML={{ __html: first.name }} />
+                <h1 className="name fade-up" data-delay="0.3" data-duration="2.3" dangerouslySetInnerHTML={{ __html: first.name }} />
                 {first.designation && (
                   <h3 className="fade-up" data-delay="0.3" data-duration="3" dangerouslySetInnerHTML={{ __html: first.designation }} />
                 )}
