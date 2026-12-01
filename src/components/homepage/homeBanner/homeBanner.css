@@ -105,6 +105,7 @@
 }
 .scroll-arrows svg {
     overflow: visible;
+    width: 4rem;
 }
 
 .scroll-arrows .chevron {
