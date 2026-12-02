@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailsPage from "@/components/product-solutions/ProductDetailsPage";
@@ -9,7 +8,6 @@ import InnerSection from "@/components/common/innerSection/InnerSection";
 import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
 import "@/styles/inner.css";
 import "./product-detail-page.css";
-import { BASE_URL } from "@/config/config";
 
 interface Product {
   id: string | number;
@@ -47,37 +45,45 @@ interface ProductDetailResponse {
   related_products?: Product[];
 }
 
+interface CmsResponse {
+  data?: Record<string, unknown>;
+}
+
 type RouteParams = {
   slug: string;
   productSlug: string;
 };
 
 const getProductDetails = cache(async (productSlug: string) => {
-  const { data, error } = await apiFetch(
+  const { data, error, status } = await apiFetch<ProductDetailResponse>(
     `product-detail/${encodeURIComponent(productSlug)}`,
     { revalidate: 60 },
   );
-  const response = data as ProductDetailResponse | null;
-  const product = response?.product;
-  const category = response?.category?.data;
-  const categories = response?.categories;
+  
+    // Genuine "not found" -> 404.
+    if (status === 404) notFound();
 
-  if (
-    error ||
-    !response?.status ||
-    !product ||
-    !category ||
-    !Array.isArray(categories) ||
-    categories.length === 0
-  ) {
-    notFound();
-  }
+    // Network error, timeout or 5xx -> do NOT turn this into a (cacheable) 404.
+    // Throwing shows error.tsx and keeps the last good ISR page in place.
+    if (status === 0 || status >= 500) {
+      throw new Error(
+        `product-detail failed for "${productSlug}" (status ${status}): ${String(error)}`,
+      );
+    }
+
+    const product = data?.product;
+    const category = data?.category?.data;
+
+    if (error || !data?.status || !product || !category) {
+      notFound();
+    }
+
 
   return {
-    categories,
+    categories: Array.isArray(data.categories) ? data.categories : [],
     category,
     product,
-    relatedProducts: response.related_products ?? [],
+    relatedProducts: data.related_products ?? [],
   };
 });
 
@@ -133,11 +139,9 @@ export default async function ProductDetailPage({
   const { productSlug, slug } = await params;
   const [
     { categories, category, product, relatedProducts },
-    requestHeaders,
     { data: productCMSData },
   ] = await Promise.all([
     getProductDetails(productSlug),
-    headers(),
     apiFetch(`cms/product-solutions`),
   ]);
 
@@ -156,7 +160,6 @@ export default async function ProductDetailPage({
     ],
   };
 
-  const nonce = requestHeaders.get("x-nonce") ?? undefined;
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -168,12 +171,12 @@ export default async function ProductDetailPage({
       name: "Samtel Avionics",
     },
   };
+  console.log('latest update');
 
   return (
     <>
       <script
         type="application/ld+json"
-        nonce={nonce}
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
         }}
