@@ -7,6 +7,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPageSEO } from "@/lib/seo";
 import { headers } from "next/headers";
+import InnerSection from "@/components/common/innerSection/InnerSection";
+import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
 
 const formatDate = (date: string) => {
   const d = new Date(date);
@@ -99,6 +101,35 @@ export default async function BlogDetailPage({
     datePublished: pageData?.created_at,
     dateModified: pageData?.updated_at || pageData?.created_at,
   };
+  const faqItems = Array.isArray(pageData?.faq)
+    ? pageData.faq.filter(
+        (item: { question?: unknown; answer?: unknown }) =>
+          typeof item.question === "string" &&
+          typeof item.answer === "string",
+      )
+    : [];
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(
+      (item: { question: string; answer: string }) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      }),
+    ),
+  };
+
+  const { data:cmsData, error:cmsError } = await apiFetch(`cms/blogs`);
+    
+        if (cmsError || !cmsData?.status) {
+            return notFound();
+        }
+    
+        const topData = cmsData?.data || {};
 
   if (combinedHtml?.length === 0) {
     return <ComingSoon />;
@@ -113,12 +144,23 @@ export default async function BlogDetailPage({
           __html: JSON.stringify(blogSchema).replace(/</g, "\\u003c"),
         }}
       />
+      {faqSchema.mainEntity.length > 0 && (
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <InnerSection data={topData} parent={'blogs'} slug={slug} />
+      <Breadcrumbs data={topData} />
       <div className="company-sec1 newsroom-detail-panel">
         <div className="container">
           <div className="col-lg-10 mx-auto">
             <div className="company-text">
               <div className="date">{formatDate(pageData?.created_at)}</div>
-              <h2>{pageData?.title}</h2>
+              <h1>{pageData?.title}</h1>
             </div>
           </div>
 

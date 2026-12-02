@@ -14,6 +14,7 @@ function buildCsp(nonce: string, isDev: boolean): string {
       https://www.recaptcha.net
       https://www.googletagmanager.com
       https://www.google-analytics.com
+      https://static.cloudflareinsights.com
       https://cdn.jsdelivr.net
       ${isDev ? "'unsafe-eval'" : ''};
     style-src 'self' 'unsafe-inline'
@@ -35,6 +36,8 @@ function buildCsp(nonce: string, isDev: boolean): string {
       https://stats.g.doubleclick.net
       https://www.gstatic.com
       https://www.recaptcha.net
+      https://cloudflareinsights.com
+      https://static.cloudflareinsights.com
       https://*.clarity.ms;
     frame-src 'self'
       https://www.youtube.com
@@ -99,6 +102,26 @@ export async function middleware(request: NextRequest) {
     request: { headers: requestHeaders },
   });
   response.headers.set('Content-Security-Policy', cspHeader);
+
+  const productCategorySlugs = [
+    "land-solutions",
+    "unmanned-solutions",
+    "airborne-solutions",
+    "space-satellite-systems",
+    "optronics-imaging-solutions",
+    "naval-solutions",
+    "test-benches",
+    "custom-solutions-co-development",
+    "railway-electronics",
+  ];
+
+  const segments = pathname.split("/").filter(Boolean);
+  if (
+    segments.length === 2 &&
+    productCategorySlugs.includes(segments[0])
+  ) {
+    return response;
+  }
 
   // Lowercase so "/Careers.html" matches the same redirect as "/careers.html"
   const slug = pathname.replace(/^\/+/, '').toLowerCase();

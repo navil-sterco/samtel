@@ -79,7 +79,8 @@ export default async function LeadershipDetailPage({params}:PageProps){
 
     const innerData = {
         page_title:'Leadership', 
-        description:descriptionData 
+        description:descriptionData,
+        slug:"leadership"
     };
 
     // const breadcrumb = {

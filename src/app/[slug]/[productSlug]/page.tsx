@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailsPage from "@/components/product-solutions/ProductDetailsPage";
@@ -11,161 +10,188 @@ import "@/styles/inner.css";
 import "./product-detail-page.css";
 
 interface Product {
-    id: string | number;
-    name: string;
-    slug: string;
-    image?: string;
-    image_caption?: string;
-    description?: string;
-    padding?: string;
-    mapping_items?: {
-        lists?: Array<{
-            title?: string | null;
-            description?: string;
-        }>;
-        images?: Array<{
-            image?: string;
-            caption?: string;
-        }>;
-    };
+  id: string | number;
+  name: string;
+  slug: string;
+  image?: string;
+  image_caption?: string;
+  description?: string;
+  padding?: string;
+  mapping_items?: {
+    lists?: Array<{
+      title?: string | null;
+      description?: string;
+    }>;
+    images?: Array<{
+      image?: string;
+      caption?: string;
+    }>;
+  };
 }
 
 interface Category {
-    id?: string | number;
-    name: string;
-    slug: string;
+  id?: string | number;
+  name: string;
+  slug: string;
 }
 
 interface ProductDetailResponse {
-    status?: boolean;
-    product?: Product;
-    category?: {
-        data?: Category;
-    };
-    categories?: Category[];
-    related_products?: Product[];
+  status?: boolean;
+  product?: Product;
+  category?: {
+    data?: Category;
+  };
+  categories?: Category[];
+  related_products?: Product[];
+}
+
+interface CmsResponse {
+  data?: Record<string, unknown>;
 }
 
 type RouteParams = {
-    slug: string;
-    productSlug: string;
+  slug: string;
+  productSlug: string;
 };
 
 const getProductDetails = cache(async (productSlug: string) => {
-    const { data, error } = await apiFetch(
-        `product-detail/${encodeURIComponent(productSlug)}`,
-        { revalidate: 60 },
-    );
-    const response = data as ProductDetailResponse | null;
-    const product = response?.product;
-    const category = response?.category?.data;
-    const categories = response?.categories;
+  const { data, error, status } = await apiFetch<ProductDetailResponse>(
+    `product-detail/${encodeURIComponent(productSlug)}`,
+    { revalidate: 60 },
+  );
+  
+    // Genuine "not found" -> 404.
+    if (status === 404) notFound();
 
-    if (
-        error ||
-        !response?.status ||
-        !product ||
-        !category ||
-        !Array.isArray(categories) ||
-        categories.length === 0
-    ) {
-        notFound();
+    // Network error, timeout or 5xx -> do NOT turn this into a (cacheable) 404.
+    // Throwing shows error.tsx and keeps the last good ISR page in place.
+    if (status === 0 || status >= 500) {
+      throw new Error(
+        `product-detail failed for "${productSlug}" (status ${status}): ${String(error)}`,
+      );
     }
 
-    return {
-        categories,
-        category,
-        product,
-        relatedProducts: response.related_products ?? [],
-    };
+    const product = data?.product;
+    const category = data?.category?.data;
+
+    if (error || !data?.status || !product || !category) {
+      notFound();
+    }
+
+
+  return {
+    categories: Array.isArray(data.categories) ? data.categories : [],
+    category,
+    product,
+    relatedProducts: data.related_products ?? [],
+  };
 });
 
 export async function generateMetadata({
-    params,
+  params,
 }: {
-    params: Promise<RouteParams>;
+  params: Promise<RouteParams>;
 }): Promise<Metadata> {
-    const { slug: categorySlug, productSlug } = await params;
-    const [{ product }, seo] = await Promise.all([
-        getProductDetails(productSlug),
-        getPageSEO(`${categorySlug}/${productSlug}`),
-    ]);
-    const seoTitle = typeof seo.title === "string" ? seo.title : seo.title.absolute;
-    const hasProductSpecificSeo = seoTitle !== "Samtel";
-    const seoDescription = seo.description === "Samtel" ? product.description : seo.description;
+  const { slug: categorySlug, productSlug } = await params;
+  const [{ product }, seo] = await Promise.all([
+    getProductDetails(productSlug),
+    getPageSEO(`${categorySlug}/${productSlug}`),
+  ]);
+  const seoTitle =
+    typeof seo.title === "string" ? seo.title : seo.title.absolute;
+  const hasProductSpecificSeo = seoTitle !== "Samtel";
+  const seoDescription =
+    seo.description === "Samtel" ? product.description : seo.description;
 
-    return {
-        title: hasProductSpecificSeo ? seo.title : product.name,
-        description: seoDescription,
-        keywords: seo.keywords,
-        alternates: seo.alternates,
-        robots: seo.robots,
-        openGraph: {
-            ...(seo.openGraph ?? {}),
-            siteName: seo.openGraph?.siteName ?? undefined,
-            title: hasProductSpecificSeo ? seo.openGraph?.title || seoTitle : product.name,
-            description: seo.openGraph?.description === "Samtel Avionics"
-                ? seoDescription
-                : seo.openGraph?.description || seoDescription,
-            images: seo.openGraph?.images?.length
-                ? seo.openGraph.images
-                : product.image
-                    ? [{ url: product.image }]
-                    : [],
-        },
-        twitter: product.image
-            ? { card: "summary_large_image", images: [product.image] }
-            : undefined,
-    };
+  return {
+    title: hasProductSpecificSeo ? seo.title : product.name,
+    description: seoDescription,
+    keywords: seo.keywords,
+    alternates: seo.alternates,
+    robots: seo.robots,
+    openGraph: {
+      ...(seo.openGraph ?? {}),
+      siteName: seo.openGraph?.siteName ?? undefined,
+      title: hasProductSpecificSeo
+        ? seo.openGraph?.title || seoTitle
+        : product.name,
+      description:
+        seo.openGraph?.description === "Samtel Avionics"
+          ? seoDescription
+          : seo.openGraph?.description || seoDescription,
+      images: seo.openGraph?.images?.length
+        ? seo.openGraph.images
+        : product.image
+          ? [{ url: product.image }]
+          : [],
+    },
+    twitter: product.image
+      ? { card: "summary_large_image", images: [product.image] }
+      : undefined,
+  };
 }
 
 export default async function ProductDetailPage({
-    params,
+  params,
 }: {
-    params: Promise<RouteParams>;
+  params: Promise<RouteParams>;
 }) {
-    const { productSlug, slug } = await params;
-    const [{ categories, category, product, relatedProducts }, requestHeaders, {data:productCMSData}] = await Promise.all([
-        getProductDetails(productSlug),
-        headers(),
-        apiFetch(`cms/product-solutions`)
-    ]);
+  const { productSlug, slug } = await params;
+  const [
+    { categories, category, product, relatedProducts },
+    { data: productCMSData },
+  ] = await Promise.all([
+    getProductDetails(productSlug),
+    apiFetch(`cms/product-solutions`),
+  ]);
 
-    const topData = productCMSData?.data || {};
+  const topData = {
+    ...(productCMSData?.data ?? {}),
+    description: null,
+    breadcrumbs: [
+      {
+        title: category?.name,
+        slug: `product-solutions/${category?.slug}`,
+      },
+      {
+        title: product?.name,
+        slug: `${category?.slug}/${product?.slug}`,
+      },
+    ],
+  };
 
-    const nonce = requestHeaders.get("x-nonce") ?? undefined;
-    const productSchema = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: product.name,
-        ...(product.image ? { image: [product.image] } : {}),
-        ...(product.description ? { description: product.description } : {}),
-        brand: {
-            "@type": "Brand",
-            name: "Samtel Avionics",
-        },
-    };
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    ...(product.image ? { image: [product.image] } : {}),
+    ...(product.description ? { description: product.description } : {}),
+    brand: {
+      "@type": "Brand",
+      name: "Samtel Avionics",
+    },
+  };
+  console.log('latest update');
 
-    return (
-        <>
-            <script
-                type="application/ld+json"
-                nonce={nonce}
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
-                }}
-            />
-            <div className="product_detail_page_main">
-                <InnerSection data={topData} />
-                <Breadcrumbs data={topData} />
-                <ProductDetailsPage
-                    slug={slug}
-                    product={product}
-                    category={category}
-                    categories={categories}
-                    relatedProducts={relatedProducts}
-                />
-            </div>
-        </>
-    );
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <div className="product_detail_page_main">
+        <InnerSection data={topData} />
+        <Breadcrumbs data={topData} />
+        <ProductDetailsPage
+          slug={slug}
+          product={product}
+          category={category}
+          categories={categories}
+          relatedProducts={relatedProducts}
+        />
+      </div>
+    </>
+  );
 }

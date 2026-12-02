@@ -145,14 +145,14 @@ export default async function RootLayout({
         
          <link
             rel="dns-prefetch"
-            href="//static.cloudflareinsights.com"
+            href="https://static.cloudflareinsights.com"
         />
         <link rel="dns-prefetch" href="//scripts.clarity.ms" />
 
-        <meta
+        {/* <meta
           name="google-site-verification"
           content="5F1J4u7wctCD5Kzl3AJ0dOVJ12mfZUPxZL7EBvdfz3c"
-        />
+        /> */}
 
         <script
           nonce={nonce}

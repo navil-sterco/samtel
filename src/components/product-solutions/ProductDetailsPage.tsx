@@ -215,9 +215,9 @@ export default function ProductDetailsPage({
                   <div>
                     {/* <Breadcrumbs data={breadcrumbData} /> */}
                     <div className="product_content">
-                      <h2 className="font45" id="product-detail-title">
+                      <h1 className="font45" id="product-detail-title">
                         {product.name}
-                      </h2>
+                      </h1>
                       <div id="modalDynamicBody">
                         {product.description && (
                           <div className="sort_desc_bx">
@@ -265,7 +265,7 @@ export default function ProductDetailsPage({
                           >
                             <Image
                               src="/assets/icons/left-arrow.svg"
-                              alt=""
+                              alt="left arrow"
                               width={16}
                               height={16}
                             />
@@ -277,7 +277,7 @@ export default function ProductDetailsPage({
                           >
                             <Image
                               src="/assets/icons/right-arrow-white.svg"
-                              alt=""
+                              alt="right arrow"
                               width={16}
                               height={16}
                             />
@@ -342,14 +342,14 @@ export default function ProductDetailsPage({
                               href={`/${category.slug}/${relatedProduct.slug}`}
                               aria-label={`View ${relatedProduct.name} details`}
                             >
-                              <span className="plus_icon" aria-hidden="true">
+                              {/* <span className="plus_icon" aria-hidden="true">
                                 <Image
                                   src="/assets/icons/plus-icon.svg"
-                                  alt=""
+                                  alt="plus icon"
                                   width={24}
                                   height={24}
                                 />
-                              </span>
+                              </span> */}
                               <figure>
                                 <Image
                                   src={relatedProduct.image || placeholderImage}

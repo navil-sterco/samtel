@@ -46,7 +46,8 @@
     background-color: #d1d2d46b;
     padding-block: 4.6rem 6.4rem; } */
 .inner-section{ background: transparent radial-gradient(closest-side at 49% -33%, #FFFFFF 0%, #d1d2d491 100%) 0% 0% no-repeat padding-box; padding-block: 5.3rem 5.5rem; margin-top: 20.8rem;}
-.inner-text h1 { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
+.inner-text h1,
+.inner-text .main_heading { font: var(--font-45); color: var(--color-c8); letter-spacing: -0.9px; margin-bottom: 2.5rem; font-weight: 600; }
 @media(max-width:640px){
     .inner-section { padding-block: 5.3rem 4.4rem; }
 }
@@ -270,7 +271,8 @@
 }
 @media (max-width:480px) {
 .inner-section { padding-block: 4.2rem 3rem; }
-.inner-text h1 { margin-bottom: 2rem; }
+.inner-text h1,
+.inner-text .main_heading { margin-bottom: 2rem; }
 .company-sec1 { padding-block: 4rem; }
 .vision_box, .mision_box { padding-inline: 2.5rem; padding-block: 3rem; }
 .vision_img { padding-block: 2.5rem; }
