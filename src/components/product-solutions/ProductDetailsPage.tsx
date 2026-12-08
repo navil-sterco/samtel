@@ -159,7 +159,7 @@ export default function ProductDetailsPage({
                             />
                             {item.caption && (
                               <div className="image_title">
-                                <h6>{item.caption}</h6>
+                                <p className="name">{item.caption}</p>
                               </div>
                             )}
                             {images.length > 0 && (
