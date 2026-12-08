@@ -170,9 +170,14 @@ export default async function ProductDetailPage({
       "@type": "Brand",
       name: "Samtel Avionics",
     },
+    aggregateRating:{
+      "@type": "AggregateRating",
+      ratingValue:"5",
+      bestRating:"5",
+      worstRating:"0",
+      ratingCount:"5"
+    }
   };
-  console.log('latest update');
-
   return (
     <>
       <script
