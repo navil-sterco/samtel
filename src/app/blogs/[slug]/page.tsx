@@ -9,6 +9,7 @@ import { getPageSEO } from "@/lib/seo";
 import { headers } from "next/headers";
 import InnerSection from "@/components/common/innerSection/InnerSection";
 import Breadcrumbs from "@/components/common/breadcrumbs/Breadcrumbs";
+import './blogsDetail.css'
 
 const formatDate = (date: string) => {
   const d = new Date(date);

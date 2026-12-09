@@ -1,0 +1,6 @@
+.blogs-page .news_panel_text ul li strong {font-weight: 600;}
+.blogs-page .news_panel_text ul li b {font-weight: 600;}
+.news_panel_text p a {font-weight: 600;}
+.news_panel_text p a:hover{color: var(--color-c8);}
+.blogs-page .news_panel_text ul li a{font-weight: 600;}
+.blogs-page .news_panel_text ul li a:hover{color: var(--color-c8);}
