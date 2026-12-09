@@ -7,8 +7,10 @@ function buildCsp(nonce: string, isDev: boolean): string {
 
   return `
     default-src 'self';
-    script-src 'self' 'nonce-${nonce}' 'strict-dynamic'
+    script-src 'self' 'nonce-${nonce}' 'unsafe-inline'
       https://cdn.keka.com
+      https://samtel.keka.com
+      https://*.keka.com
       https://www.google.com
       https://www.gstatic.com
       https://www.recaptcha.net
