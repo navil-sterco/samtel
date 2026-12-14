@@ -10,10 +10,10 @@ interface HomeBannerProps {
     poster?: string;
     mobiletitle?: string;
     mobilesubtitle?: string;
-    newtitle?: string;
     banners?: {
       image: string;
       imagealt?: string;
+      title?: string;
     }[];
   };
   isMobile?: boolean;
@@ -27,12 +27,6 @@ export default function HomeBanner({
       <section className="main-banner">
         <div className="container-full">
           <div className="banner-list">
-            <div className="banner-text">
-              {data?.newtitle && (
-                <h1 dangerouslySetInnerHTML={{ __html: data.newtitle }} />
-              )}
-            </div>
-
             <div className="banner-slide">
               <BannerSlider banners={data?.banners ?? []} />
             </div>

@@ -12,6 +12,7 @@ interface BannerSliderProps {
   banners: {
     image: string;
     imagealt?: string;
+    title?: string;
   }[];
 }
 
@@ -56,6 +57,11 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
     >
       {validBanners.map((banner, bannerIdx) => (
         <SwiperSlide key={`${banner.image}-${bannerIdx}`}>
+          {banner.title && (
+            <div className="banner-text">
+              <h1 dangerouslySetInnerHTML={{ __html: banner.title }} />
+            </div>
+          )}
           <figure>
             <Image
               src={banner.image}
