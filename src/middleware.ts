@@ -2,13 +2,19 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { API_URL } from './config/config';
 
-function buildCsp(nonce: string, isDev: boolean): string {
+function buildCsp(
+  nonce: string,
+  isDev: boolean,
+  allowKekaInlineHandlers: boolean
+): string {
   const apiOrigin = API_URL ? new URL(API_URL).origin : '';
 
   return `
     default-src 'self';
-    script-src 'self' 'nonce-${nonce}' 'strict-dynamic'
+    script-src 'self' 'nonce-${nonce}' 'unsafe-inline'
       https://cdn.keka.com
+      https://samtel.keka.com
+      https://*.keka.com
       https://www.google.com
       https://www.gstatic.com
       https://www.recaptcha.net
@@ -17,6 +23,7 @@ function buildCsp(nonce: string, isDev: boolean): string {
       https://static.cloudflareinsights.com
       https://cdn.jsdelivr.net
       ${isDev ? "'unsafe-eval'" : ''};
+    ${allowKekaInlineHandlers ? "script-src-attr 'unsafe-inline';" : ''}
     style-src 'self' 'unsafe-inline'
       https://fonts.googleapis.com
       https://cdn.jsdelivr.net
@@ -90,8 +97,10 @@ function toInternalTarget(
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isDev = process.env.NODE_ENV === 'development';
+  const allowKekaInlineHandlers =
+    pathname.replace(/\/+$/, '') === '/careers/current-opening';
   const nonce = btoa(crypto.randomUUID()).replace(/=/g, '');
-  const cspHeader = buildCsp(nonce, isDev);
+  const cspHeader = buildCsp(nonce, isDev, allowKekaInlineHandlers);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', pathname);
@@ -115,13 +124,13 @@ export async function middleware(request: NextRequest) {
     "railway-electronics",
   ];
 
-  const segments = pathname.split("/").filter(Boolean);
-  if (
-    segments.length === 2 &&
-    productCategorySlugs.includes(segments[0])
-  ) {
-    return response;
-  }
+  // const segments = pathname.split("/").filter(Boolean);
+  // if (
+  //   segments.length === 2 &&
+  //   productCategorySlugs.includes(segments[0])
+  // ) {
+  //   return response;
+  // }
 
   // Lowercase so "/Careers.html" matches the same redirect as "/careers.html"
   const slug = pathname.replace(/^\/+/, '').toLowerCase();
