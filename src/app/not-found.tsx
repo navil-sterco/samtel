@@ -2,6 +2,8 @@ import Link from "next/link";
 import './not-found.css'
 import { BASE_URL } from "@/config/config";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { permanentRedirect } from "next/navigation";
 
 
 export const metadata: Metadata = {
@@ -17,7 +19,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const requestHeaders = await headers();
+  const pathname =
+    requestHeaders.get("x-pathname") ??
+    requestHeaders.get("x-original-uri") ??
+    "";
+
+  if (pathname === "/about_us.php" || pathname.endsWith("/about_us.php")) {
+    permanentRedirect("/company-overview");
+  }
+
   return (
     <div className="error_page section">
 
