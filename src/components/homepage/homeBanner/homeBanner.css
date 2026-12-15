@@ -284,7 +284,7 @@ align-items: center;
 
 .banner-slide .swiper-slide {
     display: grid;
-    grid-template-columns: 60rem minmax(0, 1fr);
+    grid-template-columns: 60rem auto;
     align-items: center;
     gap: 6rem;
 }
@@ -292,6 +292,8 @@ align-items: center;
 .banner-slide figure {
     margin: 0;
     width: 100%;
+    width: calc(50% + 45vw);
+    overflow: hidden;
 }
 
 .banner-slide img {
@@ -339,7 +341,7 @@ align-items: center;
 .banner-text {
     padding-left: 8rem;
 }
-.banner-list {
+.banner-list, .banner-slide .swiper-slide{
     grid-template-columns: 56rem auto;
 }
 
@@ -349,7 +351,7 @@ align-items: center;
     .banner-text {
         padding-left: 6rem;
     }
-        .banner-list {
+        .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 48rem auto;
     }
 
@@ -359,14 +361,17 @@ align-items: center;
     .banner-text {
         padding-left: 1rem;
     }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 37rem auto;
+    }
+    .main-banner{
+        margin-top: 17rem;
     }
 
 }
 
 @media (max-width: 1499px) {
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 42rem auto;
     }
         .banner-text {
@@ -379,7 +384,7 @@ align-items: center;
     .banner-text {
         padding-left: 3rem;
     }
-        .banner-list {
+        .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 36rem auto;
     }
 }
@@ -388,7 +393,7 @@ align-items: center;
     .banner-text {
         padding-left: 9rem;
     }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 49rem auto;
     }
 
@@ -398,7 +403,7 @@ align-items: center;
            .banner-text {
             padding-left: 4rem;
         }
-                .banner-list {
+                .banner-list, .banner-slide .swiper-slide {
             grid-template-columns: 43rem auto;
         }
 
@@ -408,7 +413,7 @@ align-items: center;
     .main-banner {
     margin-top: 18rem;
 }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 100%;
            gap: 2rem;
     }
@@ -420,7 +425,16 @@ align-items: center;
     .banner-slide {
     width: 100%;
     overflow: hidden;
-}
+    }
+
+    .banner-slide .swiper-pagination{
+        right: 0;
+        text-align: center;
+    }
+
+    .banner-slide figure{
+        width:100%;
+    }
 
 }
 @media (max-width: 767px) {
