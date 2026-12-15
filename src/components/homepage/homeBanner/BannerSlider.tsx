@@ -29,7 +29,7 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
       slidesPerView={1}
       spaceBetween={0}
       loop={hasMultipleBanners}
-      speed={1000}
+      speed={500}
       effect="fade"
       fadeEffect={{ crossFade: true }}
       autoplay={

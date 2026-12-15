@@ -20,18 +20,29 @@ export function notifyPageNavigation(destination: string) {
 
 export default function PageTransitionLoader() {
     const pathname = usePathname();
-    const [isVisible, setIsVisible] = useState(true);
+    const [isVisible, setIsVisible] = useState(false);
     // The pathname that is currently rendered on screen
     const renderedPathRef = useRef(pathname);
+    const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         renderedPathRef.current = pathname;
+        if (fallbackTimerRef.current) {
+            clearTimeout(fallbackTimerRef.current);
+            fallbackTimerRef.current = null;
+        }
         const frameId = requestAnimationFrame(() => setIsVisible(false));
         return () => cancelAnimationFrame(frameId);
     }, [pathname]);
 
     useEffect(() => {
-        const showLoader = () => setIsVisible(true);
+        const showLoader = () => {
+            setIsVisible(true);
+            if (fallbackTimerRef.current) {
+                clearTimeout(fallbackTimerRef.current);
+            }
+            fallbackTimerRef.current = setTimeout(() => setIsVisible(false), 10000);
+        };
 
         const handleClick = (event: MouseEvent) => {
             if (
@@ -90,6 +101,9 @@ export default function PageTransitionLoader() {
             document.removeEventListener("click", handleClick, true);
             window.removeEventListener("popstate", handlePopState);
             window.removeEventListener("samtel:navigation-start", showLoader);
+            if (fallbackTimerRef.current) {
+                clearTimeout(fallbackTimerRef.current);
+            }
         };
     }, []);
 

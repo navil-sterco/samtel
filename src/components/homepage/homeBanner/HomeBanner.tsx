@@ -44,25 +44,25 @@ export default function HomeBanner({
                 className="chevron c1"
                 d="M12 15L30 33L48 15"
                 stroke="#D32F2F"
-                stroke-width="8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
                 className="chevron c2"
                 d="M12 40L30 58L48 40"
                 stroke="#D32F2F"
-                stroke-width="8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
                 className="chevron c3"
                 d="M12 65L30 83L48 65"
                 stroke="#D32F2F"
-                stroke-width="8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </div>
