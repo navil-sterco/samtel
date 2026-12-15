@@ -92,17 +92,17 @@ async redirects() {
       destination: "/:path*",
       permanent: true,
     },
-    {
-      source: "/:path*",
-      has: [
-          {
-              type: "host",
-              value: "samtel.vercel.app",
-          },
-      ],
-      destination: "https://www.samtelavionics.com/:path*",
-      permanent: true,
-  },
+  //   {
+  //     source: "/:path*",
+  //     has: [
+  //         {
+  //             type: "host",
+  //             value: "samtel.vercel.app",
+  //         },
+  //     ],
+  //     destination: "https://www.samtelavionics.com/:path*",
+  //     permanent: true,
+  // },
   ];
 },
 
