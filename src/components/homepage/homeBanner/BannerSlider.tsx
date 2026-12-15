@@ -12,6 +12,7 @@ interface BannerSliderProps {
   banners: {
     image: string;
     imagealt?: string;
+    title?: string;
   }[];
 }
 
@@ -28,7 +29,7 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
       slidesPerView={1}
       spaceBetween={0}
       loop={hasMultipleBanners}
-      speed={1000}
+      speed={500}
       effect="fade"
       fadeEffect={{ crossFade: true }}
       autoplay={
@@ -56,6 +57,11 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
     >
       {validBanners.map((banner, bannerIdx) => (
         <SwiperSlide key={`${banner.image}-${bannerIdx}`}>
+          {banner.title && (
+            <div className="banner-text">
+              <h1 dangerouslySetInnerHTML={{ __html: banner.title }} />
+            </div>
+          )}
           <figure>
             <Image
               src={banner.image}

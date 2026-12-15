@@ -3,7 +3,6 @@ import type { NextRequest } from 'next/server';
 import { API_URL } from './config/config';
 
 function buildCsp(
-  nonce: string,
   isDev: boolean,
   allowKekaInlineHandlers: boolean
 ): string {
@@ -11,7 +10,7 @@ function buildCsp(
 
   return `
     default-src 'self';
-    script-src 'self' 'nonce-${nonce}' 'unsafe-inline'
+    script-src 'self' 'unsafe-inline'
       https://cdn.keka.com
       https://samtel.keka.com
       https://*.keka.com
@@ -19,6 +18,7 @@ function buildCsp(
       https://www.gstatic.com
       https://www.recaptcha.net
       https://www.googletagmanager.com
+      https://scripts.clarity.ms
       https://www.google-analytics.com
       https://static.cloudflareinsights.com
       https://cdn.jsdelivr.net
@@ -99,12 +99,10 @@ export async function middleware(request: NextRequest) {
   const isDev = process.env.NODE_ENV === 'development';
   const allowKekaInlineHandlers =
     pathname.replace(/\/+$/, '') === '/careers/current-opening';
-  const nonce = btoa(crypto.randomUUID()).replace(/=/g, '');
-  const cspHeader = buildCsp(nonce, isDev, allowKekaInlineHandlers);
+  const cspHeader = buildCsp(isDev, allowKekaInlineHandlers);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', pathname);
-  requestHeaders.set('x-nonce', nonce);
   requestHeaders.set('Content-Security-Policy', cspHeader);
 
   const response = NextResponse.next({

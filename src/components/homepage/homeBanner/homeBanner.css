@@ -198,6 +198,54 @@
  }
 
 
+ @media (max-width: 1920px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 56rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1799px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 48rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1599px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 37rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1499px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 42rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1299px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 36rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1199px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 49rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 1099px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 43rem minmax(0, 1fr);
+     }
+ }
+
+ @media (max-width: 991px) {
+     .banner-slide .swiper-slide {
+         grid-template-columns: 100%;
+         gap: 2rem;
+     }
+ }
  
 /*home new css start*/
 .main-banner {
@@ -210,9 +258,7 @@ overflow: hidden;
 
 .banner-list {
 align-items: center;
-    grid-template-columns: 60rem auto;
-    gap: 6rem;
-    display: grid;
+    display: block;
 }
 
 .banner-text {
@@ -230,13 +276,24 @@ align-items: center;
 }
 
 .banner-slide {
+    /* width: 100%;
+    overflow: hidden; */
     width: calc(100% + (100vw - 100%) / 2);
     overflow: hidden;
+}
+
+.banner-slide .swiper-slide {
+    display: grid;
+    grid-template-columns: 60rem auto;
+    align-items: center;
+    gap: 6rem;
 }
 
 .banner-slide figure {
     margin: 0;
     width: 100%;
+    width: calc(50% + 45vw);
+    overflow: hidden;
 }
 
 .banner-slide img {
@@ -245,12 +302,19 @@ align-items: center;
     object-fit: cover;
     display: block;
 }
+
+.banner-slide .swiper-pagination{
+    text-align: right;
+    right: 25vw;
+    left: unset!important;
+}
+
 .main-banner .scroll-arrows {
     position: absolute;
     left: 50%;
     bottom: 0rem;
     transform: translateX(-50%);
-    z-index: 99999;
+    z-index: 999;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -277,7 +341,7 @@ align-items: center;
 .banner-text {
     padding-left: 8rem;
 }
-.banner-list {
+.banner-list, .banner-slide .swiper-slide{
     grid-template-columns: 56rem auto;
 }
 
@@ -287,7 +351,7 @@ align-items: center;
     .banner-text {
         padding-left: 6rem;
     }
-        .banner-list {
+        .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 48rem auto;
     }
 
@@ -297,14 +361,17 @@ align-items: center;
     .banner-text {
         padding-left: 1rem;
     }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 37rem auto;
+    }
+    .main-banner{
+        margin-top: 17rem;
     }
 
 }
 
 @media (max-width: 1499px) {
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 42rem auto;
     }
         .banner-text {
@@ -317,7 +384,7 @@ align-items: center;
     .banner-text {
         padding-left: 3rem;
     }
-        .banner-list {
+        .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 36rem auto;
     }
 }
@@ -326,7 +393,7 @@ align-items: center;
     .banner-text {
         padding-left: 9rem;
     }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 49rem auto;
     }
 
@@ -336,7 +403,7 @@ align-items: center;
            .banner-text {
             padding-left: 4rem;
         }
-                .banner-list {
+                .banner-list, .banner-slide .swiper-slide {
             grid-template-columns: 43rem auto;
         }
 
@@ -346,7 +413,7 @@ align-items: center;
     .main-banner {
     margin-top: 18rem;
 }
-    .banner-list {
+    .banner-list, .banner-slide .swiper-slide {
         grid-template-columns: 100%;
            gap: 2rem;
     }
@@ -358,7 +425,16 @@ align-items: center;
     .banner-slide {
     width: 100%;
     overflow: hidden;
-}
+    }
+
+    .banner-slide .swiper-pagination{
+        right: 0;
+        text-align: center;
+    }
+
+    .banner-slide figure{
+        width:100%;
+    }
 
 }
 @media (max-width: 767px) {

@@ -130,7 +130,6 @@ export default async function RootLayout({
     >
       <head>
         <link rel="dns-prefetch" href="https://www.samtelavionics.com" />
-        <link rel="preload" as="video" href="https://backoffice.samtelavionics.com/assets/img/home-page/homepage_1793882162_6aec78326d2ff.mp4" type="video/mp4" />
         <link
           rel="preconnect"
           href="https://backoffice.samtelavionics.com"
@@ -193,12 +192,6 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <Script
-          src="/js/reset-scroll-position.js"
-          strategy="beforeInteractive"
-          nonce={nonce}
-        />
-
         <PageTransitionLoader />
         <ScrollToTop />
         <RouteBodyClass />
