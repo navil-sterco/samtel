@@ -250,7 +250,7 @@
 /*home new css start*/
 .main-banner {
 overflow: hidden;
-    margin-top: 22rem;
+    margin-top: 15rem;
     position: relative;
     padding-block: 0 10rem;
 }
@@ -365,7 +365,7 @@ align-items: center;
         grid-template-columns: 37rem auto;
     }
     .main-banner{
-        margin-top: 17rem;
+        margin-top: 12rem;
     }
 
 }
