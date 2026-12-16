@@ -85,7 +85,7 @@
  .mobile-trigger svg { margin: auto; }
  }
 /* =======DONT UPDATE========== */
-.who_we { padding-block: 18rem 0; overflow: hidden; }
+.who_we { padding-block: 8rem 0; overflow: hidden; }
 .who_we .font_title { text-align: center; margin-bottom: 8.2rem; }
 .portfolio-grid { width: 100%; }
 .grid-row-top { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--color-d1); border-top: 1px solid var(--color-d1); border-right: 1px solid var(--color-d1); }
