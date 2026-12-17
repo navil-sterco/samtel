@@ -147,7 +147,7 @@
 
 /* railways page css starts here */
 .rug_elect_sec.railways-sec{padding:5rem 0 15rem 0;}
-.railways_grid1 { display: grid; grid-template-columns: 85rem auto; gap: 0 12.5rem; align-items: center; margin-bottom: 0.5rem; position: sticky; top: 23rem; background-color: var(--color-ef); }
+.railways_grid1 { display: grid; grid-template-columns: 85rem auto; gap: 0 12.5rem; align-items: center; margin-bottom: 0.5rem; top: 23rem; background-color: var(--color-ef); }
 .railways-content { width: 50rem; }
 
 .railways-content .work_ttl blockquote{margin:0 0 4rem 0;}
