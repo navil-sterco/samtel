@@ -441,10 +441,19 @@ align-items: center;
         .main-banner {
         margin-top: 13rem;
     }
+    
+    .banner-text{
+min-height: 15.5rem;
+    }
+} 
 
 @media (max-width: 567px) {
     .banner-text {
         padding-inline: 2rem;
+        
+    }
+    .banner-text{
+min-height: 19.5rem;
     }
 
 
@@ -452,6 +461,5 @@ align-items: center;
 
 
 
-} 
 
 
