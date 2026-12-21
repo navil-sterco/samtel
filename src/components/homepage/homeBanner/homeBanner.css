@@ -463,3 +463,56 @@ min-height: 19.5rem;
 
 
 
+.bannerSwiper { position: relative; }
+
+.bannerSwiper figure { margin: 0; overflow: hidden; }
+
+.bannerSwiper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Text: simple transform (sab screen par) */
+.bannerSwiper .swiper-slide .banner-text {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.bannerSwiper .swiper-slide.is-current .banner-text {
+    animation: textUp .9s ease .5s both;
+}
+
+@keyframes textUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Image split effect: sirf desktop */
+@media (min-width: 992px) {
+    .bannerSwiper .swiper-slide {
+        overflow: hidden;
+        opacity: 0 !important;
+        z-index: 0;
+    }
+
+    .bannerSwiper .swiper-slide.is-prev {
+        opacity: 1 !important;
+        z-index: 1;
+    }
+
+    .bannerSwiper .swiper-slide.is-current {
+        opacity: 1 !important;
+        z-index: 2;
+    }
+
+    .bannerSwiper .swiper-slide.is-current figure {
+        animation: split 1.4s cubic-bezier(.77, 0, .18, 1) both;
+    }
+}
+
+@keyframes split {
+    from { clip-path: inset(0 50% 0 50%); }
+    to   { clip-path: inset(0 0 0 0); }
+}

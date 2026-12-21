@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -20,6 +22,20 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
   const validBanners = banners.filter((banner) => banner?.image);
   const hasMultipleBanners = validBanners.length > 1;
 
+  // current = jo slide ab split-reveal se khul rahi hai
+  // prev    = purani slide jo neeche dikhti rehti hai
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const currentRef = useRef(0);
+
+  const handleChange = (swiper: SwiperType) => {
+    const next = swiper.realIndex;
+    if (next === currentRef.current) return;
+    setPrev(currentRef.current);
+    setCurrent(next);
+    currentRef.current = next;
+  };
+
   if (validBanners.length === 0) return null;
 
   return (
@@ -29,34 +45,33 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
       slidesPerView={1}
       spaceBetween={0}
       loop={hasMultipleBanners}
-      speed={500}
+      speed={1400}
       effect="fade"
       fadeEffect={{ crossFade: true }}
       autoplay={
         hasMultipleBanners
-          ? { delay: 4000, disableOnInteraction: false }
+          ? { delay: 4500, disableOnInteraction: false }
           : false
       }
-      // navigation={
-      //   hasMultipleBanners
-      //     ? {
-      //         nextEl: ".bannerSwiper .swiper-button-next",
-      //         prevEl: ".bannerSwiper .swiper-button-prev",
-      //       }
-      //     : false
-      // }
       pagination={
         hasMultipleBanners
-          ? {
-              el: ".bannerSwiper .swiper-pagination",
-              clickable: true,
-            }
+          ? { el: ".bannerSwiper .swiper-pagination", clickable: true }
           : false
       }
       a11y={{ enabled: true }}
+      onSlideChangeTransitionStart={handleChange}
     >
       {validBanners.map((banner, bannerIdx) => (
-        <SwiperSlide key={`${banner.image}-${bannerIdx}`}>
+        <SwiperSlide
+          key={`${banner.image}-${bannerIdx}`}
+          className={
+            bannerIdx === current
+              ? "is-current"
+              : bannerIdx === prev
+              ? "is-prev"
+              : ""
+          }
+        >
           {banner.title && (
             <div className="banner-text">
               <h1 dangerouslySetInnerHTML={{ __html: banner.title }} />
