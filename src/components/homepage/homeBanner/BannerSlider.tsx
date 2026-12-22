@@ -39,73 +39,84 @@ export default function BannerSlider({ banners }: BannerSliderProps) {
   if (validBanners.length === 0) return null;
 
   return (
-    <Swiper
-      className="bannerSwiper"
-      modules={[Autoplay, EffectFade, Navigation, Pagination]}
-      slidesPerView={1}
-      spaceBetween={0}
-      loop={hasMultipleBanners}
-      speed={1400}
-      effect="fade"
-      fadeEffect={{ crossFade: true }}
-      autoplay={
-        hasMultipleBanners
-          ? { delay: 4500, disableOnInteraction: false }
-          : false
-      }
-      pagination={
-        hasMultipleBanners
-          ? { el: ".bannerSwiper .swiper-pagination", clickable: true }
-          : false
-      }
-      a11y={{ enabled: true }}
-      onSlideChangeTransitionStart={handleChange}
+    
+<Swiper
+  className="bannerSwiper"
+  modules={[Autoplay, EffectFade, Navigation, Pagination]}
+  slidesPerView={1}
+  spaceBetween={0}
+  loop={hasMultipleBanners}
+  speed={1400}
+  effect="fade"
+  fadeEffect={{ crossFade: true }}
+  autoplay={
+    hasMultipleBanners
+      ? { delay: 4500, disableOnInteraction: false }
+      : false
+  }
+  pagination={
+    hasMultipleBanners
+      ? { el: ".bannerSwiper .swiper-pagination", clickable: true }
+      : false
+  }
+  navigation={
+    hasMultipleBanners
+      ? {
+          nextEl: ".bannerSwiper .swiper-button-next",
+          prevEl: ".bannerSwiper .swiper-button-prev",
+        }
+      : false
+  }
+  a11y={{ enabled: true }}
+  onSlideChangeTransitionStart={handleChange}
+>
+  {validBanners.map((banner, bannerIdx) => (
+    <SwiperSlide
+      key={`${banner.image}-${bannerIdx}`}
+      className={`banner-animation banner-anim-${bannerIdx + 1} ${
+        bannerIdx === current
+          ? "is-current"
+          : bannerIdx === prev
+          ? "is-prev"
+          : ""
+      }`}
     >
-      {validBanners.map((banner, bannerIdx) => (
-        <SwiperSlide
-          key={`${banner.image}-${bannerIdx}`}
-          className={
-            bannerIdx === current
-              ? "is-current"
-              : bannerIdx === prev
-              ? "is-prev"
-              : ""
-          }
-        >
-          {banner.title && (
-            <div className="banner-text">
-              <h1 dangerouslySetInnerHTML={{ __html: banner.title }} />
-            </div>
-          )}
-          <figure>
-            <Image
-              src={banner.image}
-              alt={banner.imagealt ?? ""}
-              width={1920}
-              height={1080}
-              sizes="(max-width: 991px) 100vw, 58vw"
-              priority={bannerIdx === 0}
-              quality={85}
-            />
-          </figure>
-        </SwiperSlide>
-      ))}
-
-      {hasMultipleBanners && (
-        <>
-          <button
-            type="button"
-            className="swiper-button-prev banner-navigation"
-            aria-label="Previous banner"
-          />
-          <button
-            type="button"
-            className="swiper-button-next banner-navigation"
-            aria-label="Next banner"
-          />
-          <div className="swiper-pagination" />
-        </>
+      {banner.title && (
+        <div className="banner-text">
+          <h1 dangerouslySetInnerHTML={{ __html: banner.title }} />
+        </div>
       )}
-    </Swiper>
+
+      <figure>
+        <Image
+          src={banner.image}
+          alt={banner.imagealt ?? ""}
+          width={1920}
+          height={1080}
+          sizes="(max-width: 991px) 100vw, 58vw"
+          priority={bannerIdx === 0}
+          quality={85}
+        />
+      </figure>
+    </SwiperSlide>
+  ))}
+
+  {hasMultipleBanners && (
+    <>
+      {/* <button
+        type="button"
+        className="swiper-button-prev banner-navigation"
+        aria-label="Previous banner"
+      />
+      <button
+        type="button"
+        className="swiper-button-next banner-navigation"
+        aria-label="Next banner"
+      /> */}
+      <div className="swiper-pagination" />
+    </>
+  )}
+</Swiper>
+
   );
 }

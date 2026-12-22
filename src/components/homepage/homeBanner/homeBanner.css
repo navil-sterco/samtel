@@ -516,3 +516,471 @@ min-height: 19.5rem;
     from { clip-path: inset(0 50% 0 50%); }
     to   { clip-path: inset(0 0 0 0); }
 }
+
+
+/* =====================================
+   MAIN BANNER
+===================================== */
+
+.main-banner {
+    overflow: hidden;
+    margin-top: 15rem;
+    position: relative;
+    padding-block: 0 10rem;
+}
+
+.banner-list {
+    align-items: center;
+    display: block;
+}
+
+.banner-slide {
+    width: calc(100% + (100vw - 100%) / 2);
+    overflow: hidden;
+}
+
+.bannerSwiper {
+    position: relative;
+    width: 100%;
+}
+
+.banner-slide .swiper-slide {
+    display: grid;
+    grid-template-columns: 60rem minmax(0, 1fr);
+    align-items: center;
+    gap: 6rem;
+    overflow: hidden;
+}
+
+.banner-text {
+    padding-left: 13rem;
+}
+
+.banner-text h1 {
+    font: var(--font-42);
+    color: var(--color-23);
+    letter-spacing: -.42px;
+    font-weight: 300;
+    display: block;
+    position: relative;
+    z-index: 10;
+}
+
+.banner-slide figure {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner-slide figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =====================================
+   IMAGE REVEAL COMMON SETTINGS
+===================================== */
+
+.bannerSwiper .swiper-slide figure {
+    overflow: hidden;
+    position: relative;
+}
+
+.bannerSwiper .swiper-slide figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    /* Default image */
+    clip-path: inset(0 0 0 0);
+    animation: none;
+}
+
+/* =====================================
+   1. LEFT TO RIGHT REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-1 figure img {
+    animation: revealLeft 1.4s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealLeft {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =====================================
+   2. RIGHT TO LEFT REVEAL
+===================================== */
+
+/* .bannerSwiper .swiper-slide.is-current.banner-anim-2 figure img {
+    animation: revealRight 1.4s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealRight {
+    from {
+        clip-path: inset(0 0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+} */
+
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-2 figure img {
+    animation: revealCircle 1.6s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealCircle {
+    from {
+        clip-path: circle(0% at 50% 50%);
+    }
+
+    to {
+        clip-path: circle(75% at 50% 50%);
+    }
+}
+
+/* =====================================
+   3. TOP TO BOTTOM REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-3 figure img {
+    animation: revealTop 1.4s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealTop {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =====================================
+   4. BOTTOM TO TOP REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-4 figure img {
+    animation: revealBottom 1.4s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealBottom {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =====================================
+   5. CENTER TO FULL REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-5 figure img {
+    animation: revealCenter 1.5s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealCenter {
+    from {
+        clip-path: inset(0 50% 0 50%);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =====================================
+   6. DIAGONAL REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-6 figure img {
+    animation: revealDiagonal 1.5s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealDiagonal {
+    from {
+        clip-path: polygon(
+            0 0,
+            0 0,
+            0 0,
+            0 0
+        );
+    }
+
+    to {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+    }
+}
+
+/* =====================================
+   7. CIRCULAR REVEAL
+===================================== */
+
+.bannerSwiper .swiper-slide.is-current.banner-anim-7 figure img {
+    animation: revealCircle 1.6s cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes revealCircle {
+    from {
+        clip-path: circle(0% at 50% 50%);
+    }
+
+    to {
+        clip-path: circle(75% at 50% 50%);
+    }
+}
+
+/* =====================================
+   BANNER TEXT ANIMATION
+===================================== */
+
+.bannerSwiper .swiper-slide .banner-text {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.bannerSwiper .swiper-slide.is-current .banner-text {
+    animation: textUp .9s ease .5s both;
+}
+
+@keyframes textUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+.banner-slide .swiper-pagination {
+    text-align: right;
+    right: 25vw;
+    left: unset !important;
+}
+
+.main-banner .swiper-pagination-bullet {
+    background-color: var(--color-white);
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.main-banner .swiper-pagination-bullet-active {
+    background-color: var(--color-c8);
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.bannerSwiper .banner-navigation {
+    z-index: 10;
+}
+
+/* =====================================
+   SCROLL ARROWS
+===================================== */
+
+.main-banner .scroll-arrows {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: visible;
+    pointer-events: none;
+    opacity: 1;
+}
+
+.main-banner .scroll-arrows svg {
+    width: 4rem;
+    overflow: visible;
+}
+
+.scroll-arrows .chevron {
+    opacity: 0;
+    animation: arrowDown 1.5s infinite;
+}
+
+.scroll-arrows .c1 {
+    animation-delay: 0s;
+}
+
+.scroll-arrows .c2 {
+    animation-delay: .25s;
+}
+
+.scroll-arrows .c3 {
+    animation-delay: .5s;
+}
+
+@keyframes arrowDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1920px) {
+    .banner-text {
+        padding-left: 8rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 56rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1799px) {
+    .banner-text {
+        padding-left: 6rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 48rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1599px) {
+    .banner-text {
+        padding-left: 1rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 37rem minmax(0, 1fr);
+    }
+
+    .main-banner {
+        margin-top: 12rem;
+    }
+}
+
+@media (max-width: 1499px) {
+    .banner-slide .swiper-slide {
+        grid-template-columns: 42rem minmax(0, 1fr);
+    }
+
+    .banner-text {
+        padding-left: 6rem;
+    }
+}
+
+@media (max-width: 1299px) {
+    .banner-text {
+        padding-left: 3rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 36rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1199px) {
+    .banner-text {
+        padding-left: 9rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 49rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1099px) {
+    .banner-text {
+        padding-left: 4rem;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 43rem minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .main-banner {
+        margin-top: 18rem;
+    }
+
+    .banner-slide {
+        width: 100%;
+    }
+
+    .banner-slide .swiper-slide {
+        grid-template-columns: 100%;
+        gap: 2rem;
+    }
+
+    .banner-text {
+        padding-left: 0;
+        padding-inline: 6rem;
+        text-align: center;
+    }
+
+    .banner-slide figure {
+        width: 100%;
+    }
+
+    .banner-slide .swiper-pagination {
+        right: 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .main-banner {
+        margin-top: 13rem;
+    }
+
+    .banner-text {
+        min-height: 15.5rem;
+    }
+}
+
+@media (max-width: 567px) {
+    .banner-text {
+        padding-inline: 2rem;
+        min-height: 19.5rem;
+    }
+}
